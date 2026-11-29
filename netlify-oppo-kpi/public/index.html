@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OPPO Promotor KPI Salary Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef8f2;--card:#fff;--tx:#0e2a1d;--mu:#5b7667;--ln:#d5e9dd;--ac:#0b9a5b;--ac2:#19d686;--deep:#06452c;--hl:#e3f6eb;--bad:#d6453d;--warn:#e69a0b;--lime:#c6f23c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07140d;--card:#0f241a;--tx:#e6f5ec;--mu:#8fb3a0;--ln:#1d3a2b;--ac:#2fe091;--ac2:#14b872;--deep:#031c11;--hl:#143324;--bad:#ff7b6b;--warn:#ffc04d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07140d;--card:#0f241a;--tx:#e6f5ec;--mu:#8fb3a0;--ln:#1d3a2b;--ac:#2fe091;--ac2:#14b872;--deep:#031c11;--hl:#143324;--bad:#ff7b6b;--warn:#ffc04d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,var(--hl) 0,var(--bg) 320px) no-repeat var(--bg);color:var(--tx);font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 18px;color:#fff;background:linear-gradient(120deg,var(--deep),#0b9a5b 62%,#2fd68b);box-shadow:0 4px 18px rgba(6,69,44,.25)}
+h1{font-size:17px;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}.mk{width:26px;height:26px;border-radius:50%;border:6px solid var(--lime);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font:inherit}
+main{max-width:1100px;margin:auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(11,154,91,.08)}
+h2{font-size:15px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2::before{content:"";width:5px;height:16px;border-radius:3px;background:linear-gradient(var(--ac2),var(--ac))}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--c,var(--ac));border-radius:12px;padding:10px 12px;box-shadow:0 4px 14px rgba(11,154,91,.07)}.k small{color:var(--mu);display:block}.k b{font-size:17px;font-weight:800}
+.k:nth-child(2){--c:#12a8a0}.k:nth-child(3){--c:#9bd21b}.k:nth-child(4){--c:#2f8be6}.k:nth-child(5){--c:var(--warn)}.k:nth-child(6){--c:#19d686}.k:nth-child(7){--c:var(--bad)}
+.k:nth-child(8){background:linear-gradient(135deg,#06452c,#0b9a5b);border-color:var(--lime);color:#fff}.k:nth-child(8) small{color:#cdeede}.k:nth-child(8) b{color:#fff}
+.prog{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:14px}.pl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mu)}.pl b{color:var(--tx);font-size:18px}
+.pb{position:relative;height:12px;border-radius:8px;background:var(--hl);margin-top:8px;overflow:visible}.pb i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ac),var(--lime));transition:width .6s}.pb u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--warn)}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px 9px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}th{color:var(--ac);background:var(--hl);font-weight:800;font-size:12px}tr:hover td{background:var(--hl)}
+.r{text-align:right}.neg,.bad{color:var(--bad)}.ok{color:var(--ac)}.tot td{font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0}
+input,select,button.b{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--ac2);outline-offset:1px}
+input[type=number]{width:104px}input.n{width:64px;text-align:center}input.t{width:100%;min-width:150px}
+button.b{cursor:pointer;transition:transform .15s}button.b:hover{transform:translateY(-1px)}button.p{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.mu{color:var(--mu)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+/* login */
+.lg header{display:none}.lg main{max-width:none;padding:0}.lg main>.card{max-width:420px;margin:40px auto}
+.lg-wrap{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr}
+.lg-hero{position:relative;overflow:hidden;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(130deg,#032d1c,#0a8a52,#19d686,#0a8a52,#032d1c);background-size:300% 300%;animation:flow 16s ease infinite}
+.lg-hero::before,.lg-hero::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(198,242,60,.55),transparent 65%);animation:drift 11s ease-in-out infinite alternate}
+.lg-hero::before{width:380px;height:380px;right:-90px;top:-90px}.lg-hero::after{width:300px;height:300px;left:-70px;bottom:-80px;animation-delay:-5s}
+.lg-hero>*{position:relative;z-index:1}.lg-hero h2{font-size:30px;line-height:1.15;font-weight:800;margin:0;max-width:16ch}.lg-hero h2::before{display:none}.lg-hero p{margin:0;max-width:42ch;color:#d7f5e5}
+.ring{position:relative;width:180px;height:180px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}.rb{stroke:rgba(255,255,255,.2)}.rf{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}
+.rt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rt b{font-size:34px;font-weight:800}.rt small{color:#d7f5e5}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;backdrop-filter:blur(4px)}
+.lg-side{display:grid;place-items:center;padding:28px;background:var(--bg)}
+.lg-card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:24px;box-shadow:0 18px 50px rgba(11,154,91,.18)}.lg-card.rise{animation:rise .6s both}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--hl);border-radius:12px;padding:4px;margin-bottom:18px}.seg a{text-align:center;padding:8px;border-radius:9px;color:var(--mu);text-decoration:none;font-weight:600;transition:all .25s}.seg a.on{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 12px rgba(11,154,91,.35)}
+.lg-card h3{margin:0 0 4px;font-size:20px;font-weight:800}.lg-card label{display:block;margin:14px 0 6px;color:var(--mu);font-weight:600}
+.lg-card input,.lg-card select{width:100%;padding:12px 14px;border-radius:12px;font-size:15px}
+.go{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;font:inherit;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--ac),var(--ac2));box-shadow:0 8px 20px rgba(11,154,91,.35);transition:transform .15s,box-shadow .15s}.go:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,154,91,.45)}
+.err{color:var(--bad);font-weight:600;margin:12px 0 0;animation:shake .4s}
+@keyframes flow{50%{background-position:100% 50%}}@keyframes drift{to{transform:translate(-50px,40px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:760px){.lg-wrap{grid-template-columns:1fr}.lg-hero{padding:28px 22px}.lg-hero h2{font-size:23px}.ring{width:120px;height:120px}.rt b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1><span class="mk"></span>OPPO Promotor KPI Salary Simulator</h1><nav id="nav"></nav></header>
+<main id="app"><div class="card mu">Memuat data…</div></main>
+<script>
+const P0=`A6c 4+64|2799000|30000
+A6c 4+128|3199000|40000
+A6X 4+64|2399000|30000
+A6X 4+128|2899000|40000
+A6x 6+128|3399000|50000
+A6X 6+256|3999000|100000
+A6X 8+128|3999000|50000
+A6 6+128|4299000|100000
+A6 6+256|4799000|70000
+A6S 8+128|4799000|90000
+A6S 8+256|5299000|100000
+A6Pro 8+128|4599000|60000
+A6Pro 8+256|4999000|70000
+A6Pro 5G 8+256|5299000|80000
+A7Pro 5G 6+256|7999000|100000
+A7Pro 5G 8+256|9299000|100000
+A7Pro Max 5G 8+256|10999000|150000
+RENO12 SERIES|3099000|100000
+RENO13 SERIES|4499000|100000
+RENO14 SERIES|5599000|100000
+RENO15 F 8+128|6599000|150000
+RENO15 F 8+256|7199000|150000
+RENO15 F 12+256|7899000|150000
+RENO15 5G 8+256|9299000|180000
+RENO15 5G 12+256|9999000|180000
+RENO15 Pro Max|14499000|200000
+RENO16 F 5G 8+128|7999000|160000
+RENO16 F 5G 8+256|8699000|160000
+RENO16 5G 8+256|11999000|200000
+RENO16 5G 12+256|12999000|200000
+RENO16 PRO 5G 12+256|14999000|240000
+Find N SERIES|27999000|300000
+Find X9 SERIES|15999000|300000
+Find X9s 12+256|15999000|300000
+Find X9s 12+512|17999000|300000
+Find X9 ULTRA 12+512|27999000|300000
+Find X9 ULTRA 16+1TB|31999000|300000
+Find X10 12/512|19999000|100000
+OTHERS|2000000|20000`;
+const seedP=()=>P0.split("\n").map((l,i)=>{const [n,p,c]=l.split("|");return{id:"p"+i,n,p:+p,i:+c}});
+const DS={target:130000000,step:5000000,pen:100000,minKpi:80,pay100:100,tiers:[[30,300000],[40,500000],[50,1000000]],avT:5,avR:200000,avP:20000,ioMin:3,ioP:200000,ioR:200000};
+const DEFPIN="123456";
+const NAMES=["BAYU IRAWAN","FITRI AMELIA","GILANG DIMAS PUTRA","DIMAS KUSUMA WIJAYA","NING WAHYUNI","SABRINA RAHMALIA NURMALASARI","ALVI LARASATI","DICKY PRATAMA","DIANA PUSPITASARI","HENGKY","ERFAN GUNAWAN","ANA INDAHSARI","RULY ARDIANSYAH","FEBRI ANGGRAEN","LUKMAN HAKIM","SILVIA ANGGITA","ISMA FUAIDA","MOH NOFAL RIFALDI","KHULIATUL MAULIDIYAH","RINDATUL MAULIDIA"];
+const $=s=>document.querySelector(s);
+const R=n=>(n<0?"-":"")+"Rp"+Math.abs(n).toLocaleString("id-ID",{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=n=>(Math.round(n*10)/10).toLocaleString("id-ID")+"%";
+const H=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("oppo|"+s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+
+/* ===== ENGINE: satu fungsi hitung untuk Promotor, Admin, Simulasi, dan Uji ===== */
+function calc(pr,S,PR){
+ let val=0,units=0,inc=0;const rows=[];
+ for(const p of PR){const q=+(pr.q||{})[p.id]||0;if(q>0){val+=q*p.p;units+=q;inc+=q*p.i;rows.push({n:p.n,q,v:q*p.p,i:q*p.i})}}
+ const T=+pr.target>0?+pr.target:S.target,kpi=T?val/T*100:0; // target per promotor, kosong = default
+ const rate=val>T?1:val===T?S.pay100/100:val*100>=S.minKpi*T?val/T:0; // <80% = 0 | 80-<100% = % KPI | >=100% = 100%
+ const incPaid=inc*rate;                                                // real, tanpa pembulatan
+ const short=Math.max(0,T-val),pV=short>0?Math.ceil(short/S.step)*S.pen:0;
+ let rS=0,tm=0;for(const [u,a] of S.tiers)if(units>=u&&u>=tm){tm=u;rS=a}
+ const av=+pr.av||0,rA=av>=S.avT?S.avR:0;                              // reward: dari jumlah transaksi Avanto
+ const ap=+pr.ap||0,apT=S.apT??20,apS=Math.max(0,apT-ap),pA=apS*S.avP;   // punishment: dari kekurangan Apply Avanto
+ const io=pr.io||{},iot=(+io.r||0)+2*(+io.e||0)+2*(+io.w||0);
+ const pI=iot<S.ioMin?S.ioP:0,rI=iot>=S.ioMin?S.ioR:0;
+ const base=+pr.base||0,rew=rS+rI+rA,pun=pV+pA+pI;
+ return{target:T,val,units,inc,rows,kpi,rate,incPaid,short,pV,rS,av,rA,pA,ap,apS,apT,iot,pI,rI,base,rew,pun,thp:base+incPaid+rS+rI+rA-pV-pA-pI};
+}
+
+/* ===== BACKEND: Netlify Functions + Netlify Blobs ===== */
+let TOK=null,PUB=null,CFG=null,PM=[],ready=0,err="",msg="",ses=null,viewId=null,sub="rekap",fq="",simId=null,Q=Promise.resolve(),pend=0;
+try{const x=JSON.parse(localStorage.getItem("oppo_ses"));if(x&&x.exp>Date.now()){ses=x;TOK=x.t}}catch(e){}
+const setSes=v=>{ses=v;TOK=v?v.t:null;try{v?localStorage.setItem("oppo_ses",JSON.stringify(v)):localStorage.removeItem("oppo_ses")}catch(e){}};
+const C=pr=>calc(pr,CFG.S,CFG.P),C0=()=>JSON.parse(JSON.stringify(CFG));
+async function api(path,method="GET",body){
+ const r=await fetch("/api"+path,{method,headers:{"content-type":"application/json",...(TOK?{authorization:"Bearer "+TOK}:{})},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&TOK){setSes(null);CFG=null;PM=[];viewId=null;msg="Sesi berakhir, silakan login lagi";location.hash="login-promotor";render()}
+ if(!r.ok)throw new Error(j.error||"Gagal ("+r.status+")");return j}
+const fail=e=>{msg=e.message||String(e);render()};
+const loadPub=async()=>{PUB=await api("/public")};
+const loadState=async()=>{const j=await api("/state");CFG=j.cfg;PM=j.promotors.sort((a,b)=>a.name.localeCompare(b.name))};
+const send=(fn,reload)=>{pend++;Q=Q.then(fn).then(()=>reload&&loadState()).catch(e=>{fail(e);return loadState().catch(()=>{})}).finally(()=>{pend--;render()})};
+function saveCfg(c){CFG=c;render();send(()=>api("/cfg","PUT",{S:c.S,P:c.P}))}
+function upd(id,patch){const p=PM.find(x=>x.id===id);if(!p)return;const {newPin,...loc}=patch;Object.assign(p,loc);render();send(()=>api("/promotor/"+id,"PUT",patch))}
+(async()=>{
+ try{await loadPub();if(TOK)await loadState().catch(()=>setSes(null))}catch(e){err="Server tidak dapat dihubungi: "+e.message}
+ ready=3;render();
+})();
+setInterval(()=>{if(!TOK||!ses||ses.role!=="a"||document.hidden||pend)return;const f=document.activeElement;if(f&&f.tagName==="INPUT")return;loadState().then(render).catch(()=>{})},60000);
+
+/* ===== LOGIN ===== */
+const go=h=>{location.hash=h;render()};
+let lgSeen=false,tk=0;
+function shell(w,inner){const S=PUB&&PUB.info,first=!lgSeen;lgSeen=true;
+ return `<div class="lg-wrap"><div class="lg-hero"><div class="ring"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="rf" cx="60" cy="60" r="52"/></svg><div class="rt"><b id="tick">0%</b><small>KPI</small></div></div>
+ <h2>Pantau KPI, insentif, dan take home pay.</h2><p>Setiap unit yang terjual langsung masuk ke hitungan insentif, reward, dan potongan Anda.</p>
+ ${S?`<div class="chips"><span>Target ${R(S.target)}</span><span>Reward sellout mulai ${S.tier0} unit</span><span>Reward Avanto mulai ${S.avT} transaksi</span></div>`:""}</div>
+ <div class="lg-side"><div class="lg-card ${first?"rise":""}"><div class="seg"><a href="#login-promotor" class="${w==="p"?"on":""}">Promotor</a><a href="#login-admin" class="${w==="a"?"on":""}">Admin</a></div>${inner}${msg?`<p class="err">${esc(msg)}</p>`:""}</div></div></div>`}
+function vLoginP(){return shell("p",PUB&&PUB.ready?`<h3>Masuk sebagai Promotor</h3><label for="lp">Nama</label><select id="lp">${PUB.names.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>
+ <label for="pp">PIN</label><input id="pp" type="password" inputmode="numeric" placeholder="Masukkan PIN" onkeydown="if(event.key==='Enter')loginP()"><button class="go" onclick="loginP()">Masuk</button>`:`<h3>Belum siap</h3><p class="mu">Admin perlu menyelesaikan setup di halaman Login Admin.</p>`)}
+function vLoginA(){return shell("a",PUB&&PUB.adminSet?`<h3>Masuk sebagai Admin</h3><label for="ap">PIN Admin</label><input id="ap" type="password" placeholder="Masukkan PIN Admin" onkeydown="if(event.key==='Enter')loginA()"><button class="go" onclick="loginA()">Masuk</button>`
+ :`<h3>Setup Admin</h3><p class="mu">Masukkan kode setup (dari pengaturan Netlify) dan buat PIN Admin minimal 6 karakter. ${NAMES.length} promotor dibuat dengan gaji pokok Rp3.805.000 dan PIN awal ${DEFPIN}.</p><label for="sc">Kode setup</label><input id="sc" type="password"><label for="ap">PIN Admin baru</label><input id="ap" type="password" placeholder="Minimal 6 karakter"><button class="go" onclick="setup()">Buat PIN &amp; mulai</button>`)}
+setInterval(()=>{const f=$("#rf");if(!f)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;tk=still?100:(tk+1)%150;const p=Math.min(tk,100);f.style.strokeDashoffset=326.7*(1-p/100);$("#tick").textContent=p+"%"},40);
+async function loginP(){try{const j=await api("/login","POST",{role:"p",id:$("#lp").value,pin:$("#pp").value});setSes({role:"p",id:j.id,t:j.token,exp:j.exp});msg="";await loadState();viewId=j.id;go("promotor")}catch(e){msg=e.message;render()}}
+async function loginA(){try{const j=await api("/login","POST",{role:"a",pin:$("#ap").value});setSes({role:"a",t:j.token,exp:j.exp});msg="";await loadState();viewId=null;sub="rekap";go("admin")}catch(e){msg=e.message;render()}}
+async function setup(){try{const j=await api("/setup","POST",{code:$("#sc").value,pin:$("#ap").value});setSes({role:"a",t:j.token,exp:j.exp});msg="";await loadState();await loadPub();viewId=null;sub="rekap";go("admin")}catch(e){msg=e.message;render()}}
+async function logout(){const a=ses&&ses.role==="a";setSes(null);CFG=null;PM=[];viewId=null;try{await loadPub()}catch(e){}go(a?"login-admin":"login-promotor")}
+
+/* ===== TAMPILAN ===== */
+const K=(l,v,c="")=>`<div class="k"><small>${l}</small><b class="${c}">${v}</b></div>`;
+function thpH(c){
+ const L=(a,b,neg)=>`<tr><td>${a}</td><td class="r ${neg&&b?"neg":""}">${neg&&b?"− ":""}${R(b)}</td></tr>`;
+ return `<div class="w"><table><tr><th colspan="2">PENDAPATAN</th></tr>${L("1. Gaji pokok",c.base)}
+ ${L(`2. Insentif produk dicairkan (${R(c.inc)} × ${pct(c.rate*100)})`,c.incPaid)}${L(`3. Reward Sellout (${c.units} unit)`,c.rS)}${L(`4. Reward IoT (${c.iot} unit bobot)`,c.rI)}${L(`5. Reward Avanto (${c.av} transaksi, minimal ${CFG.S.avT})`,c.rA)}
+ <tr><th colspan="2">POTONGAN</th></tr>${L(`1. Punishment Value (kurang ${R(c.short)})`,c.pV,1)}${L(`2. Punishment Avanto (kurang ${c.apS} apply dari target ${c.apT})`,c.pA,1)}${L("3. Punishment IoT",c.pI,1)}
+ <tr class="tot"><td>TAKE HOME PAY</td><td class="r">${R(c.thp)}</td></tr></table></div>`;
+}
+const curP=()=>PM.find(p=>p.id===viewId);
+function rowsH(){
+ const f=fq.toLowerCase(),pr=curP();if(!pr)return"";
+ return CFG.P.filter(p=>p.n.toLowerCase().includes(f)).map(p=>{const q=+(pr.q||{})[p.id]||0;
+  return `<tr><td>${esc(p.n)}</td><td class="r">${R(p.p)}</td><td class="r">${R(p.i)}</td><td><button class="b" onclick="setQ('${p.id}',${q-1})">−</button> <input class="n" type="number" min="0" value="${q}" onchange="setQ('${p.id}',this.value)"> <button class="b" onclick="setQ('${p.id}',${q+1})">+</button></td><td class="r">${R(q*p.p)}</td><td class="r">${R(q*p.i)}</td></tr>`}).join("");
+}
+function vProm(){
+ const pr=curP();if(!pr)return`<div class="card">Promotor tidak ditemukan.</div>`;
+ const c=C(pr),S=CFG.S,adm=ses.role==="a",can=adm||S.selfT!==0;if(!simId)simId=CFG.P[0]&&CFG.P[0].id;const io=pr.io||{r:0,e:0,w:0};
+ return `<div class="row"><h2 style="margin:0">${esc(pr.name)}</h2>${adm?`<button class="b" onclick="viewId=null;render()">← Kembali ke rekap</button><span class="mu">Gaji pokok</span><input type="number" value="${pr.base}" onchange="upd('${pr.id}',{base:Math.max(0,+this.value||0)})">`:`<span class="mu">Gaji pokok ${R(pr.base)}</span>`}</div>
+ <div class="card"><div class="row" style="margin:0"><b>Target Value bulanan</b>${can?`<input type="number" min="0" value="${pr.target||""}" placeholder="${S.target}" onchange="upd('${pr.id}',{target:Math.max(0,+this.value||0)})"><span class="mu">Kosongkan untuk memakai target default ${R(S.target)}</span>`:`<b class="ok">${R(c.target)}</b><span class="mu">diatur oleh Admin</span>`}</div></div>
+ <div class="prog"><div class="pl"><span>Pencapaian KPI</span><b>${pct(c.kpi)}</b><span>Target ${R(c.target)} · pencairan insentif ${pct(c.rate*100)} (garis kuning = batas cair ${S.minKpi}%)</span></div><div class="pb"><i style="width:${Math.min(100,c.kpi)}%"></i><u style="left:${S.minKpi}%"></u></div></div>
+ <div class="g">${K("Total Value",R(c.val))}${K("Total unit sellout",c.units)}${K("Total insentif produk",R(c.inc))}${K("Persentase KPI",pct(c.kpi),c.kpi>=100?"ok":c.kpi<S.minKpi?"bad":"")}
+ ${K("Kekurangan Value",c.short>0?R(c.short):"Rp0")}${K("Total reward",R(c.rew),"ok")}${K("Total punishment",R(c.pun),c.pun?"bad":"")}${K("Estimasi Take Home Pay",R(c.thp),"ok")}</div>
+ <div class="two"><div class="card"><h2>Rincian Take Home Pay</h2>${thpH(c)}</div>
+ <div><div class="card"><h2>Simulasi: jika saya menjual 1 unit lagi</h2><select onchange="simId=this.value;simUpd()">${CFG.P.map(p=>`<option value="${p.id}" ${p.id===simId?"selected":""}>${esc(p.n)}</option>`).join("")}</select><div id="sim" style="margin-top:10px"></div></div>
+ <div class="card"><h2>Avanto &amp; IoT</h2><div class="row"><span>Transaksi Avanto (reward jika minimal ${S.avT} unit)</span><input class="n" type="number" min="0" value="${pr.av||0}" onchange="upd('${pr.id}',{av:Math.max(0,Math.floor(+this.value||0))})"><b class="${c.rA?"ok":"mu"}">${c.rA?"Reward "+R(c.rA):"Belum dapat reward"}</b></div>
+ <div class="row"><span>Apply Avanto (target ${c.apT})</span><input class="n" type="number" min="0" value="${pr.ap||0}" onchange="upd('${pr.id}',{ap:Math.max(0,Math.floor(+this.value||0))})"><b class="${c.pA?"bad":"ok"}">${c.pA?"Kurang "+c.apS+" · denda "+R(c.pA):"Target tercapai, tanpa denda"}</b></div>
+ <div class="row"><span>IoT reguler (×1)</span><input class="n" type="number" min="0" value="${io.r}" onchange="setIo('r',this.value)"><span>Enco Air 5s (×2)</span><input class="n" type="number" min="0" value="${io.e}" onchange="setIo('e',this.value)"><span>Watch Series (×2)</span><input class="n" type="number" min="0" value="${io.w}" onchange="setIo('w',this.value)"></div></div>
+ ${adm?"":`<div class="card"><h2>Ganti PIN</h2><div class="row"><input id="np" type="password" placeholder="PIN baru (min. 4)"><button class="b" onclick="chPin()">Simpan</button></div></div>`}</div></div>
+ <div class="card"><h2>Input Transaksi per Tipe Produk</h2><div class="row"><input class="t" placeholder="Cari tipe HP..." value="${esc(fq)}" oninput="fq=this.value;$('#rows').innerHTML=rowsH()"></div>
+ <div class="w"><table><tr><th>Tipe</th><th class="r">Harga retail</th><th class="r">Insentif/unit</th><th>Unit terjual</th><th class="r">Total Value</th><th class="r">Total insentif</th></tr><tbody id="rows">${rowsH()}</tbody></table></div></div>
+ <div class="card"><h2>Rekap Transaksi &amp; Insentif per Tipe HP</h2><div class="w"><table><tr><th>Tipe</th><th class="r">Unit</th><th class="r">Value</th><th class="r">Insentif</th></tr>
+ ${c.rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="r">${r.q}</td><td class="r">${R(r.v)}</td><td class="r">${R(r.i)}</td></tr>`).join("")||`<tr><td colspan="4" class="mu">Belum ada transaksi.</td></tr>`}
+ <tr class="tot"><td>TOTAL</td><td class="r">${c.units}</td><td class="r">${R(c.val)}</td><td class="r">${R(c.inc)}</td></tr></table></div></div>`;
+}
+function simUpd(){
+ const el=$("#sim");if(!el)return;const p=CFG.P.find(x=>x.id===simId),pr=curP();if(!p||!pr)return;
+ const a=C(pr),b=C({...pr,q:{...pr.q,[p.id]:(+(pr.q||{})[p.id]||0)+1}}),d=(x,y)=>(y-x>=0?"+":"")+R(y-x);
+ el.innerHTML=`<table><tr><td>Tambahan Value</td><td class="r ok">+${R(p.p)}</td></tr><tr><td>Tambahan insentif produk</td><td class="r ok">+${R(p.i)}</td></tr>
+ <tr><td>Insentif dicairkan (setelah KPI)</td><td class="r">${d(a.incPaid,b.incPaid)}</td></tr><tr><td>KPI</td><td class="r">${pct(a.kpi)} → ${pct(b.kpi)}</td></tr>
+ <tr><td>Reward / punishment</td><td class="r">${d(a.rew-a.pun,b.rew-b.pun)}</td></tr><tr class="tot"><td>Dampak ke Take Home Pay</td><td class="r">${d(a.thp,b.thp)}</td></tr></table>`;
+}
+const setQ=(pid,v)=>{const p=curP();upd(p.id,{q:{...p.q,[pid]:Math.max(0,Math.floor(+v||0))}})};
+const setIo=(k,v)=>{const p=curP();upd(p.id,{io:{...p.io,[k]:Math.max(0,Math.floor(+v||0))}})};
+async function chPin(){const v=$("#np").value;if(v.length<4){msg="PIN minimal 4 karakter";return render()}msg="PIN berhasil diganti";upd(viewId,{newPin:v})}
+
+/* ===== ADMIN ===== */
+function vAdmin(){
+ if(viewId)return vProm();
+ const T=[["rekap","Rekap Tim"],["kelola","Kelola Promotor"],["master","Master &amp; Formula"],["uji","Uji Formula"]];
+ return `<div class="row">${T.map(([k,l])=>`<button class="b ${sub===k?"p":""}" onclick="sub='${k}';render()">${l}</button>`).join("")}</div>`+{rekap:vRekap,kelola:vKelola,master:vMaster,uji:vTest}[sub]();
+}
+function vRekap(){
+ const cs=PM.map(m=>({m,c:C(m)})),sum=k=>cs.reduce((s,x)=>s+x.c[k],0);
+ return `<div class="g">${K("Jumlah promotor",PM.length)}${K("Total Value tim",R(sum("val")))}${K("Total unit tim",sum("units"))}${K("Total THP tim",R(sum("thp")),"ok")}</div>
+ <div class="card"><h2>Rekap Seluruh Promotor</h2><div class="w"><table><tr><th>Promotor</th><th class="r">Unit</th><th class="r">Target</th><th class="r">Value</th><th class="r">KPI</th><th class="r">Insentif dicairkan</th><th class="r">Reward</th><th class="r">Punishment</th><th class="r">Take Home Pay</th><th></th></tr>
+ ${cs.map(({m,c})=>`<tr><td>${esc(m.name)}</td><td class="r">${c.units}</td><td class="r">${R(c.target)}</td><td class="r">${R(c.val)}</td><td class="r">${pct(c.kpi)}</td><td class="r">${R(c.incPaid)}</td><td class="r ok">${R(c.rew)}</td><td class="r bad">${R(c.pun)}</td><td class="r"><b>${R(c.thp)}</b></td><td><button class="b" onclick="viewId='${m.id}';render()">Buka</button></td></tr>`).join("")}
+ <tr class="tot"><td>TOTAL</td><td class="r">${sum("units")}</td><td></td><td class="r">${R(sum("val"))}</td><td></td><td class="r">${R(sum("incPaid"))}</td><td class="r">${R(sum("rew"))}</td><td class="r">${R(sum("pun"))}</td><td class="r">${R(sum("thp"))}</td><td></td></tr></table></div></div>`;
+}
+function vKelola(){
+ return `<div class="card"><h2>Kelola Promotor</h2><p class="bad">${esc(msg)}</p><div class="w"><table><tr><th>Nama</th><th>Gaji pokok</th><th>Target Value</th><th></th></tr>
+ ${PM.map(p=>`<tr><td><input class="t" value="${esc(p.name)}" onchange="upd('${p.id}',{name:this.value.trim()||'-'})"></td><td><input type="number" value="${p.base}" onchange="upd('${p.id}',{base:Math.max(0,+this.value||0)})"></td><td><input type="number" min="0" value="${p.target||""}" placeholder="${CFG.S.target}" onchange="upd('${p.id}',{target:Math.max(0,+this.value||0)})"></td><td><button class="b" onclick="rstPin('${p.id}')">Reset PIN (${DEFPIN})</button> <button class="b" onclick="delP('${p.id}')">Hapus</button></td></tr>`).join("")}</table></div>
+ <div class="row" style="margin-top:12px"><input id="nm" class="t" style="max-width:240px" placeholder="Nama promotor baru"><button class="b p" onclick="addM()">Tambah</button></div>
+ <div class="row"><span class="mu">Gaji pokok semua</span><input id="ab" type="number" min="0" placeholder="Rp"><button class="b" onclick="allBase()">Terapkan</button></div>
+ <div class="row"><span class="mu">Ganti PIN Admin</span><input id="npa" type="password" placeholder="PIN baru (min. 6)"><button class="b" onclick="chPinA()">Simpan</button></div></div>`;
+}
+function rstPin(id){msg="PIN direset ke "+DEFPIN;send(()=>api("/promotor/"+id+"/reset-pin","POST"))}
+function delP(id){send(()=>api("/promotor/"+id,"DELETE"),1)}
+function addM(){const n=$("#nm").value.trim();if(!n)return;send(()=>api("/promotor","POST",{name:n}),1)}
+function allBase(){const v=Math.max(0,+$("#ab").value||0);PM.forEach(p=>upd(p.id,{base:v}))}
+function chPinA(){const v=$("#npa").value;if(v.length<6){msg="PIN Admin minimal 6 karakter";return render()}msg="PIN Admin diganti";send(()=>api("/cfg","PUT",{adminPin:v}))}
+
+const SF=[["target","Target Value default (Rp), dipakai jika promotor tidak mengisi sendiri"],["selfT","Promotor boleh mengatur target sendiri (1 = ya, 0 = tidak)"],["step","Kelipatan kekurangan Value (Rp)"],["pen","Punishment per kelipatan (Rp)"],["minKpi","Batas minimum KPI cair (%)"],["pay100","Pencairan saat KPI tepat 100% (%)"],["avT","Minimal transaksi Avanto untuk reward (unit)"],["avR","Reward Avanto (Rp)"],["apT","Target Apply Avanto per promotor"],["avP","Punishment per kekurangan Apply (Rp)"],["ioMin","Target unit IoT (bobot)"],["ioP","Punishment IoT di bawah target (Rp)"],["ioR","Reward IoT saat target tercapai (Rp)"]];
+function vMaster(){
+ return `<div class="card"><h2>Pengaturan Formula</h2><div class="two">${SF.map(([k,l])=>`<div class="row"><span style="flex:1">${l}</span><input type="number" value="${CFG.S[k]??({selfT:1,apT:20}[k]??"")}" onchange="setS('${k}',this.value)"></div>`).join("")}</div>
+ <h2>Tier Reward Sell Out (tier tertinggi saja)</h2>${CFG.S.tiers.map((t,i)=>`<div class="row"><input class="n" type="number" value="${t[0]}" onchange="setT(${i},0,this.value)"> unit =<input type="number" value="${t[1]}" onchange="setT(${i},1,this.value)"></div>`).join("")}</div>
+ <div class="card"><h2>Master Produk (${CFG.P.length} tipe)</h2><div class="w"><table><tr><th>Tipe</th><th>Harga retail</th><th>Insentif/unit</th><th></th></tr>
+ ${CFG.P.map(p=>`<tr><td><input class="t" value="${esc(p.n)}" onchange="setP('${p.id}','n',this.value)"></td><td><input type="number" value="${p.p}" onchange="setP('${p.id}','p',this.value)"></td><td><input type="number" value="${p.i}" onchange="setP('${p.id}','i',this.value)"></td><td><button class="b" onclick="delProd('${p.id}')">Hapus</button></td></tr>`).join("")}</table></div>
+ <div class="row" style="margin-top:12px"><button class="b p" onclick="addP()">Tambah produk</button></div></div>`;
+}
+const setS=(k,v)=>{const c=C0();c.S[k]=Math.max(0,+v||0);saveCfg(c)};
+const setT=(i,j,v)=>{const c=C0();c.S.tiers[i][j]=Math.max(0,+v||0);saveCfg(c)};
+const setP=(id,k,v)=>{const c=C0(),p=c.P.find(x=>x.id===id);p[k]=k==="n"?v:Math.max(0,+v||0);saveCfg(c)};
+const addP=()=>{const c=C0();c.P.push({id:"p"+Date.now(),n:"Produk baru",p:0,i:0});saveCfg(c)};
+const delProd=id=>{const c=C0();c.P=c.P.filter(p=>p.id!==id);saveCfg(c)};
+
+/* ===== UJI FORMULA ===== */
+function runTests(){
+ const T1=[{id:"t",n:"T",p:1e6,i:1e4}],T2=[{id:"t",n:"U",p:1000,i:0}],A=DS;
+ const mk=(q,o={})=>({base:0,q:{t:q},av:5,ap:20,io:{r:3,e:0,w:0},...o}),t=[],add=(g,l,got,exp)=>t.push([g,l,got,exp]);
+ for(const [v,e] of [[129,1e5],[125,1e5],[124,2e5],[120,2e5],[130,0],[135,0],[150,0]])add("Punishment Value",`Actual Rp${v} juta`,calc(mk(v),A,T1).pV,e);
+ add("Kekurangan Value","Actual Rp135 juta (tidak negatif)",calc(mk(135),A,T1).short,0);
+ for(const [v,r] of [[100,0],[104,.8],[110,110/130],[130,1],[150,1]])add("Pencairan KPI (tanpa pembulatan)",`Value Rp${v} juta (${pct(v/1.3)})`,calc(mk(v),A,T1).incPaid,v*1e4*r);
+ for(const [u,e] of [[29,0],[30,3e5],[40,5e5],[50,1e6],[55,1e6]])add("Reward Sellout",`${u} unit`,calc(mk(u),A,T2).rS,e);
+ for(const [a,r] of [[0,0],[3,0],[4,0],[5,2e5],[6,2e5]])add("Reward Avanto (transaksi)",`${a} transaksi`,calc(mk(0,{av:a}),A,T2).rA,r);
+ for(const [a,p] of [[0,4e5],[10,2e5],[19,2e4],[20,0],[25,0]])add("Punishment Avanto (apply, target 20)",`${a} apply`,calc(mk(0,{ap:a}),A,T2).pA,p);
+ const pr=calc(mk(0,{av:6,ap:10}),A,T2);add("Avanto terpisah","6 transaksi + 10 apply: reward",pr.rA,2e5);add("Avanto terpisah","6 transaksi + 10 apply: punishment",pr.pA,2e5);
+ for(const [io,p,r] of [[{r:2,e:0,w:0},2e5,0],[{r:3,e:0,w:0},0,2e5],[{r:0,e:1,w:0},2e5,0],[{r:1,e:1,w:0},0,2e5],[{r:0,e:0,w:2},0,2e5]]){const c=calc(mk(0,{io}),A,T2);const l=`reg ${io.r}, Enco ${io.e}, Watch ${io.w} = ${io.r+2*io.e+2*io.w} unit`;add("Punishment IoT",l,c.pI,p);add("Reward IoT",l,c.rI,r)}
+ const o=calc({...mk(100),target:100e6},A,T1);add("Target per promotor","Target 100 jt, Value 100 jt: punishment",o.pV,0);add("Target per promotor","Target 100 jt, Value 100 jt: insentif cair 100%",o.incPaid,1e6);
+ const o2=calc({...mk(90),target:100e6},A,T1);add("Target per promotor","Target 100 jt, Value 90 jt (90%): insentif",o2.incPaid,9e5*.9);add("Target per promotor","Target 100 jt, Value 90 jt: punishment (kurang 10 jt = 2 kelipatan)",o2.pV,2e5);
+ const f=n=>"p"+P0.split("\n").findIndex(l=>l.startsWith(n+"|")),c=calc({base:0,q:{[f("A7Pro 5G 8+256")]:5,[f("A6c 4+64")]:2,[f("RENO15 5G 8+256")]:1},av:5,io:{r:3,e:0,w:0}},A,seedP());
+ add("Campuran tipe HP","A7Pro 5G 8+256 ×5 + A6c 4+64 ×2 + RENO15 5G 8+256 ×1: Value",c.val,61392000);
+ add("Campuran tipe HP","Total insentif produk",c.inc,740000);
+ add("Campuran tipe HP","Insentif dicairkan (KPI 47,2% = Rp0)",c.incPaid,0);
+ const x=calc({base:3805000,q:{t:150},av:6,ap:20,io:{r:3,e:0,w:0}},A,T1);
+ add("Take Home Pay","3.805.000 + insentif 1,5 jt + sellout 1 jt + Avanto 200 rb + IoT 200 rb",x.thp,3805000+15e5+1e6+2e5+2e5);
+ return t;
+}
+function vTest(){
+ const t=runTests(),ok=t.filter(r=>Math.abs(r[2]-r[3])<1e-6).length;
+ return `<div class="card"><h2>Uji Formula (pengaturan standar) — ${ok}/${t.length} lulus</h2><div class="w"><table><tr><th>Kelompok</th><th>Skenario</th><th class="r">Hasil</th><th class="r">Harapan</th><th></th></tr>
+ ${t.map(r=>{const p=Math.abs(r[2]-r[3])<1e-6;return `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="r">${R(r[2])}</td><td class="r">${R(r[3])}</td><td class="${p?"ok":"bad"}">${p?"LULUS":"GAGAL"}</td></tr>`}).join("")}</table></div></div>`;
+}
+
+/* ===== ROUTER ===== */
+function render(){
+ const r=(location.hash||"").slice(1)||"login-promotor",A=$("#app"),N=$("#nav");N.innerHTML="";document.body.classList.toggle("lg",r!=="promotor"&&r!=="admin");
+ if(err){A.innerHTML=`<div class="card bad">${esc(err)}</div>`;return}
+ if(ready<3){A.innerHTML='<div class="card mu">Memuat data…</div>';return}
+ if(r==="promotor"&&!(ses&&ses.role==="p")){location.hash="login-promotor";return}
+ if(r==="admin"&&!(ses&&ses.role==="a")){location.hash="login-admin";return}
+ if(r==="login-admin"){A.innerHTML=vLoginA();return}
+ if(r!=="promotor"&&r!=="admin"){A.innerHTML=vLoginP();return}
+ N.innerHTML=`<span class="mu" style="align-self:center">${r==="admin"?"Admin":"Promotor"}</span><button onclick="logout()">Keluar</button>`;
+ if(r==="promotor"){viewId=ses.id;A.innerHTML=(msg?`<p class="ok">${esc(msg)}</p>`:"")+vProm()}else A.innerHTML=vAdmin();
+ msg=msg&&r==="promotor"?"":msg;
+ simUpd();
+}
+addEventListener("hashchange",render);render();
+</script></body></html>
